@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Context Bloat Crossover</title>
-<meta name="claude:search" content="An interactive benchmark report comparing three ways to give an AI agent many tools: Eager MCP, Tool Search and Code Mode. A replay animates each strategy's context window filling turn by turn, with charts of token cost, accuracy and failure types across 8 to 120 tools. Reads like a newspaper data graphic on white with black and vermilion.">
+<meta name="claude:search" content="An interactive benchmark report comparing three ways to give an AI agent many tools: Eager MCP, Tool Search and Code Mode. A diagram shows how each strategy fills the context, and a replay animates each strategy's context window filling turn by turn, with charts of token cost, accuracy and failure types across 8 to 120 tools. Reads like a newspaper data graphic on white with black and vermilion.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Instrument+Sans:wght@400;500;600&display=swap">
 <style>
@@ -88,6 +88,11 @@ tr.sep td{border-top:2px solid var(--ink)}
 .steps .result{background:var(--panel);color:var(--mute)}
 .steps .gap{text-align:center;color:var(--mute);font-style:italic}
 .out{margin-top:10px;font-size:15px}
+.diag{margin:16px 0 0}
+.diag a{display:block;background:#f4f5f7;border:1px solid var(--rule);border-radius:6px;padding:clamp(6px,1.5vw,16px);overflow-x:auto}
+.diag img{display:block;width:100%;min-width:640px;height:auto}
+.diag figcaption{margin-top:8px}
+.diag figcaption a,footer a{color:inherit}
 .rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 36px;margin-top:10px}
 .rules div{border-top:1px solid var(--ink);padding-top:8px}
 .rules b{display:block;font:800 20px/1.15 "Sofia Sans Condensed",sans-serif;margin-bottom:4px}
@@ -108,6 +113,13 @@ footer{font-size:14px;color:var(--mute);border-top:1px solid var(--rule)}
   </div>
   <div class="figs" id="figs"></div>
 </div></header>
+
+<section class="band" aria-labelledby="ht" style="padding-top:0"><div class="wrap">
+  <h2 id="ht">How each strategy fills the context</h2>
+  <p>Eager sends every schema and appends every raw result. Tool Search loads what its search returns, which in the main sweep was often a look-alike. Code Mode loops over the tools inside a sandbox, so only the result comes back. Each path ends in its measured result.</p>
+  <figure class="diag"><a href="context-strategies.html"><img src="context-strategies.svg" width="1166" height="534" alt="Workflow diagram. Eager MCP: every tool schema, model picks a tool, raw JSON results appended to context, model works in context; chains 45/60, fan-out 0/60. Tool Search: search_tools with BM25 top 5, look-alike loaded (account owner, not employee), loaded schemas and results in context, model answers; chains 1/60, 24/60 with Use-for text. Code Mode: search returns Python stubs, model writes code, a loop calls tools in a Python process, only the result returns; fan-out 40/60, chains 19/60."></a>
+  <figcaption class="note">Select the diagram to open the interactive version. Made with <a href="https://github.com/tt-a1i/archify">Archify</a>.</figcaption></figure>
+</div></section>
 
 <section class="band replay" aria-labelledby="rt"><div class="wrap">
   <h2 id="rt">Watch the context window fill</h2>
