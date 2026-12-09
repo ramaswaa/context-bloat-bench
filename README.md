@@ -1,5 +1,9 @@
 # Context Bloat Crossover
 
+![Eager MCP, Tool Search and Code Mode side by side: what fills the context at each step, and the measured multi-hop and fan-out results](docs/context-strategies.png)
+
+Interactive results: https://ramaswaa.github.io/context-bloat-bench/ · [interactive diagram](https://ramaswaa.github.io/context-bloat-bench/context-strategies.html) (made with [Archify](https://github.com/tt-a1i/archify))
+
 A reproducible benchmark of three ways to give an agent many MCP-style tools:
 
 | Architecture | What the model sees each turn |
