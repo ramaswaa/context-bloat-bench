@@ -59,7 +59,7 @@ def cmd_run(args: argparse.Namespace) -> int:
         factory = lambda t, a: OpenAIChatModel(args.model, base_url=args.base_url, temperature=args.temperature)  # noqa: E731
     out = Path(args.out or f"results/{name}/runs.jsonl")
     sweep(tasks, archs, tiers, args.repeats, factory, name, out, workers=args.workers,
-          max_prompt_tokens=args.max_prompt_tokens)
+          max_prompt_tokens=args.max_prompt_tokens, save_transcripts=args.transcripts)
     summary = summarize(out)
     (out.parent / "summary.json").write_text(json.dumps(summary, indent=1))
     (out.parent / "summary.md").write_text(markdown(summary))
@@ -110,6 +110,7 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--workers", type=int, default=4)
     r.add_argument("--max-prompt-tokens", type=int, default=40_000_000, help="stop the sweep at this many prompt tokens")
     r.add_argument("--out", default=None)
+    r.add_argument("--transcripts", action="store_true", help="store each run's messages (clipped) for debugging and replay")
     r.set_defaults(fn=cmd_run)
     rp = sub.add_parser("report", help="summarize a runs.jsonl")
     rp.add_argument("runs")

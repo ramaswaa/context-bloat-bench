@@ -16,10 +16,10 @@ from ctxbench.workloads import all_tasks, grade
 
 def test_tiers_nest_and_spread_confusers() -> None:
     sizes = {n: sum(t.kind == "confuser" for t in catalogue(n)) for n in TIERS}
-    assert sizes == {8: 0, 16: 2, 32: 4, 64: 6, 128: 8}
+    assert sizes == {8: 0, 16: 2, 32: 4, 64: 6, 120: 8}
     for a, b in zip(TIERS, TIERS[1:]):
         assert [t.name for t in catalogue(a)] == [t.name for t in catalogue(b)][:a]
-    assert len({t.name for t in catalogue(128)}) == 128
+    assert len({t.name for t in catalogue(120)}) == 120
 
 
 def test_tool_argument_validation() -> None:
@@ -38,7 +38,7 @@ def test_single_tasks_are_not_guessable() -> None:
                                          ("list customer orders", "orders__list_orders"),
                                          ("get shipment for order", "logistics__get_shipment")])
 def test_bm25_finds_core_tools_in_largest_tier(query: str, tool: str) -> None:
-    assert tool in [t.name for t in BM25(catalogue(128)).search(query)]
+    assert tool in [t.name for t in BM25(catalogue(120)).search(query)]
 
 
 def test_grading_tolerates_format_not_values() -> None:
@@ -104,7 +104,7 @@ class _Confused:
 
 def test_failure_taxonomy_flags_confuser_use() -> None:
     t = next(t for t in all_tasks() if t.shape == "multi")
-    r = run_one(t, "eager", 128, _Confused())
+    r = run_one(t, "eager", 120, _Confused())
     assert not r.correct and r.failure == "wrong_tool" and r.confuser_calls == 1
 
 

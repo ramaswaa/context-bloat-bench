@@ -5,5 +5,5 @@ cd "$(dirname "$0")"
 ENV_FILE="${ENV_FILE:-../Red-teaming challenge/work/agent-guardrail-eval/.env}"
 MODEL="${MODEL:-gpt-4.1-mini}"
 .venv/bin/ctxbench run --model "$MODEL" --env-file "$ENV_FILE" \
-  --tiers 8,128 --per-shape 2 --repeats 1 --workers 4 --out "results/pilot/$MODEL/runs.jsonl"
+  --tiers 8,120 --per-shape 2 --repeats 1 --workers 4 --out "results/pilot/$MODEL/runs.jsonl"
 cat "results/pilot/$MODEL/summary.md"

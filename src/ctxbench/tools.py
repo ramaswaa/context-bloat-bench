@@ -278,7 +278,7 @@ DISTRACTORS: list[Tool] = _distractors()
 
 
 def _extra_order() -> list[Tool]:
-    """Distractors with confusers spread through: 2 within tier 16, 4 within 32, 6 within 64, all 8 by 128."""
+    """Distractors with confusers spread through: 2 within tier 16, 4 within 32, 6 within 64, all 8 by 120."""
     slots = {1: 0, 5: 1, 10: 2, 18: 3, 30: 4, 45: 5, 70: 6, 100: 7}
     extras: list[Tool] = []
     d = iter(DISTRACTORS)
@@ -289,7 +289,8 @@ def _extra_order() -> list[Tool]:
 
 EXTRA_ORDER: list[Tool] = _extra_order()
 ALL_TOOLS: dict[str, Tool] = {t.name: t for t in CORE + CONFUSERS + DISTRACTORS}
-TIERS = (8, 16, 32, 64, 128)
+# OpenAI rejects requests with more than 128 tools; Eager adds submit_answer, so the top tier is 120.
+TIERS = (8, 16, 32, 64, 120)
 
 
 def catalogue(n_tools: int) -> list[Tool]:

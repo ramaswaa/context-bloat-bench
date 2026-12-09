@@ -62,6 +62,7 @@ class RunRecord:
     nudges: int = 0
     wall_s: float = 0.0
     turns: list[TurnTrace] = field(default_factory=list)
+    transcript: list[dict[str, Any]] | None = None
 
 
 def run_key(task_id: str, arch: str, tier: int, model: str, repeat: int) -> str:
@@ -76,7 +77,8 @@ def _parse_args(raw: str) -> dict[str, Any] | None:
     return v if isinstance(v, dict) else None
 
 
-def run_one(task: Task, arch_name: str, tier: int, model: Model, repeat: int = 0) -> RunRecord:
+def run_one(task: Task, arch_name: str, tier: int, model: Model, repeat: int = 0,
+            save_transcript: bool = False) -> RunRecord:
     arch = make_arch(arch_name, catalogue(tier))
     rec = RunRecord(run_key(task.task_id, arch_name, tier, model.name, repeat), task.task_id, task.shape,
                     arch_name, tier, model.name, repeat, expected=task.expected)
@@ -136,11 +138,23 @@ def run_one(task: Task, arch_name: str, tier: int, model: Model, repeat: int = 0
     except Exception as exc:  # API failure: recorded, never silently dropped
         rec.error = f"{type(exc).__name__}: {str(exc)[:300]}"
     rec.wall_s = round(time.perf_counter() - t0, 3)
+    if save_transcript:
+        rec.transcript = [_clip(m) for m in messages]
 
     if submitted:
         rec.correct, rec.per_key = grade(task, rec.answer)
     rec.failure = None if rec.correct else _classify(rec, submitted)
     return rec
+
+
+TRANSCRIPT_CLIP = 3000
+
+
+def _clip(m: dict[str, Any]) -> dict[str, Any]:
+    out = dict(m)
+    if isinstance(out.get("content"), str) and len(out["content"]) > TRANSCRIPT_CLIP:
+        out["content"] = out["content"][:TRANSCRIPT_CLIP] + f"... [{len(m['content']) - TRANSCRIPT_CLIP} chars clipped]"
+    return out
 
 
 def _classify(rec: RunRecord, submitted: bool) -> str:
@@ -172,6 +186,7 @@ def sweep(
     tasks: list[Task], archs: list[str], tiers: list[int], repeats: int,
     model_factory: Callable[[Task, str], Model], model_name: str, out: Path,
     workers: int = 4, max_prompt_tokens: int | None = None, log: Callable[[str], None] = print,
+    save_transcripts: bool = False,
 ) -> list[dict[str, Any]]:
     """Run every (task, arch, tier, repeat) not already in `out`; append JSONL as runs finish."""
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -187,7 +202,7 @@ def sweep(
         if stop.is_set():
             return None
         t, a, n, r = job
-        return run_one(t, a, n, model_factory(t, a), r)
+        return run_one(t, a, n, model_factory(t, a), r, save_transcripts)
 
     results = list(done.values())
     with ThreadPoolExecutor(max_workers=workers) as pool, out.open("a") as fh:

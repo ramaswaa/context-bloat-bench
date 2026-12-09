@@ -8,7 +8,7 @@ A reproducible benchmark of three ways to give an agent many MCP-style tools:
 | **Tool Search** | A `search_tools` tool; each search loads the top 5 matching schemas (BM25) for later turns |
 | **Code Mode** | `search_tools` (returns Python signatures) and `execute_python`; tools are functions inside a sandbox, so loops and intermediate payloads stay out of the context |
 
-Each is run across **5 tool-count tiers** (8, 16, 32, 64, 128 tools) and **3 workload shapes**:
+Each is run across **5 tool-count tiers** (8, 16, 32, 64, 120 tools; OpenAI rejects requests with more than 128 tools, so Eager cannot go higher) and **3 workload shapes**:
 
 | Shape | Task | Calls |
 |---|---|---|
@@ -23,8 +23,8 @@ Prior work found a crossover too ([Towards Data Science, ~16 tools](https://towa
 ## Design choices
 
 - **Ground truth from code.** A seeded synthetic company (customers, tickets, orders, shipments, invoices) backs every tool. Answers are computed from the same data and graded exactly (numbers within 0.01). Single-hop tasks use one ticket per priority level, so a constant guess scores at most 25%.
-- **Realistic payloads.** Records carry addresses, contacts, history and tracking events. A 2-month order list is ~3k tokens; the 128-tool catalogue is ~10.7k tokens of schemas.
-- **Confusers.** Larger tiers add plausible near-miss tools: `crm__get_account_owner` next to the account *manager*, `support__get_ticket_summary` with a different severity scale, `orders__list_recent_orders` that returns only 10. Tier 16 has 2, 32 has 4, 64 has 6, 128 has all 8. Calling one and answering wrong is classed `wrong_tool`.
+- **Realistic payloads.** Records carry addresses, contacts, history and tracking events. A 2-month order list is ~3k tokens; the 120-tool catalogue is ~10k tokens of schemas.
+- **Confusers.** Larger tiers add plausible near-miss tools: `crm__get_account_owner` next to the account *manager*, `support__get_ticket_summary` with a different severity scale, `orders__list_recent_orders` that returns only 10. Tier 16 has 2, 32 has 4, 64 has 6, 120 has all 8. Calling one and answering wrong is classed `wrong_tool`.
 - **Same task prompt for every architecture.** Only the system prompt explains the architecture's own tools.
 - **Telemetry per run:** correctness, prompt / cached / completion tokens, peak prompt size, model calls, tool calls (including calls inside the sandbox), time to first token per turn, wall time, and a per-turn trace.
 - **Failure taxonomy** (first match): `infra_error`, `no_answer`, `wrong_tool`, `sandbox_error`, `tool_error`, `wrong_answer`.
