@@ -66,7 +66,7 @@ def variants(base_dir: Path) -> list[dict]:
         if not f.exists():
             continue
         rs = [r for r in map(json.loads, f.read_text().splitlines()) if r["shape"] == "multi" and r["failure"] != "infra_error"]
-        row = {"label": label, "cost": round(sum(run_cost(r) for r in rs), 2), "arch": {}}
+        row = {"label": label, "arch": {}}
         for a in ARCHS:
             ra = [r for r in rs if r["arch"] == a]
             if ra:
@@ -111,7 +111,7 @@ def main(runs_path: str, page_path: str) -> None:
               "hr__get_employee, so the sales owner was reported as the account manager."),
     ]
     data = {
-        "model": rows[0]["model"], "runs": len(rows), "cost": round(sum(run_cost(r) for r in rows), 2),
+        "model": rows[0]["model"], "runs": len(rows),
         "infra": sum(r["failure"] == "infra_error" for r in rows),
         "cells": [{k: v for k, v in c.items() if not k.startswith("_") and k != "model"} for c in cs],
         "pooled": pooled,

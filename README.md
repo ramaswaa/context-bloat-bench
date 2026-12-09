@@ -52,7 +52,7 @@ Any OpenAI-compatible endpoint works (`--base-url`, e.g. vLLM or Ollama serving 
 
 ## Results (gpt-4.1-mini, 2026-12-09)
 
-540 runs: 3 architectures x 5 tiers x 3 shapes x 4 tasks x 3 repeats (12 runs per cell), provider-default temperature, 0 infra errors, **$2.11 total**. Full table: [`results/gpt-4.1-mini/summary.md`](results/gpt-4.1-mini/summary.md); every run's transcript is in `runs.jsonl`.
+540 runs: 3 architectures x 5 tiers x 3 shapes x 4 tasks x 3 repeats (12 runs per cell), provider-default temperature, 0 infra errors. Full table: [`results/gpt-4.1-mini/summary.md`](results/gpt-4.1-mini/summary.md); every run's transcript is in `runs.jsonl`.
 
 **Accuracy, pooled over all tiers (60 runs each; Wilson 95% CI):**
 
@@ -86,7 +86,7 @@ Cost crossovers for fan-out and multi-hop are not meaningful where the cheaper s
 - **Synthetic tools, in-process.** Tools are deterministic Python functions with MCP-style names and JSON-Schema inputs; the MCP transport is not measured. Results are compact JSON (real servers often return pretty-printed text, which would favour Code Mode further).
 ### Sensitivity: Tool Search loading 10 tools per search
 
-Same 180 Tool Search runs with the top 10 loaded per search instead of 5 (`./run_k10.sh`, results in `results/gpt-4.1-mini-ts-k10/`, $0.99, 1 API error). Code Mode and Eager unchanged.
+Same 180 Tool Search runs with the top 10 loaded per search instead of 5 (`./run_k10.sh`, results in `results/gpt-4.1-mini-ts-k10/`, 1 API error). Code Mode and Eager unchanged.
 
 | Task | k=5 | k=10 |
 |---|---|---|
@@ -114,7 +114,7 @@ This isolates retrieval: the same queries find the tool once its description nam
 
 ### Accuracy with the new tool text
 
-`./run_hints.sh`: multi-hop only, all three architectures with the "Use for:" lines, top 5 per search, 180 runs, $0.82, 0 API errors (`results/gpt-4.1-mini-hints/`).
+`./run_hints.sh`: multi-hop only, all three architectures with the "Use for:" lines, top 5 per search, 180 runs, 0 API errors (`results/gpt-4.1-mini-hints/`).
 
 | Multi-hop, correct of 60 | Original text | "Use for:" lines | Fisher p |
 |---|---|---|---|
