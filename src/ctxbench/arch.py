@@ -53,6 +53,7 @@ class BM25:
     def __init__(self, tools: list[Tool], k1: float = 1.2, b: float = 0.75) -> None:
         self.tools = tools
         self.docs = [_tok(t.name.replace("__", " ") + " " + t.description + " " + " ".join(t.params)) for t in tools]
+        # Index the description only (not the return fields), so search behaves as before.
         self.avg = sum(map(len, self.docs)) / max(1, len(self.docs))
         df: Counter[str] = Counter()
         for d in self.docs:
@@ -142,7 +143,7 @@ class ToolSearch(Architecture):
             for t in hits:
                 if t not in self.loaded:
                     self.loaded.append(t)
-            return StepResult(_dump({"loaded_tools": [{"name": t.name, "description": t.description} for t in hits]}))
+            return StepResult(_dump({"loaded_tools": [{"name": t.name, "description": t.full_description} for t in hits]}))
         if name not in {t.name for t in self.loaded}:
             return StepResult(_dump({"error": f"tool '{name}' is not loaded; find it with search_tools"}), tool_error=True)
         res = call_tool(name, args, self.allowed)

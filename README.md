@@ -23,8 +23,9 @@ Prior work found a crossover too ([Towards Data Science, ~16 tools](https://towa
 ## Design choices
 
 - **Ground truth from code.** A seeded synthetic company (customers, tickets, orders, shipments, invoices) backs every tool. Answers are computed from the same data and graded exactly (numbers within 0.01). Single-hop tasks use one ticket per priority level, so a constant guess scores at most 25%.
-- **Realistic payloads.** Records carry addresses, contacts, history and tracking events. A 2-month order list is ~3k tokens; the 120-tool catalogue is ~10k tokens of schemas.
+- **Realistic payloads.** Records carry addresses, contacts, history and tracking events. A 2-month order list is ~3k tokens; the 120-tool catalogue is ~12k tokens of schemas.
 - **Confusers.** Larger tiers add plausible near-miss tools: `crm__get_account_owner` next to the account *manager*, `support__get_ticket_summary` with a different severity scale, `orders__list_recent_orders` that returns only 10. Tier 16 has 2, 32 has 4, 64 has 6, 120 has all 8. Calling one and answering wrong is classed `wrong_tool`.
+- **Documented return fields.** Every tool description lists the fields it returns (what an MCP `outputSchema` provides), identically in all architectures. Pilot v2 transcripts showed Code Mode, which only sees what it prints, guessing field names (`first_name`, `account_manager`) and burning turns; typed interfaces are standard in Code Mode implementations.
 - **Same task prompt for every architecture.** Only the system prompt explains the architecture's own tools.
 - **Telemetry per run:** correctness, prompt / cached / completion tokens, peak prompt size, model calls, tool calls (including calls inside the sandbox), time to first token per turn, wall time, and a per-turn trace.
 - **Failure taxonomy** (first match): `infra_error`, `no_answer`, `wrong_tool`, `sandbox_error`, `tool_error`, `wrong_answer`.

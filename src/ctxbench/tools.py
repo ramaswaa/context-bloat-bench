@@ -33,8 +33,14 @@ class Tool:
         req = [k for k, v in self.params.items() if v.get("required")]
         return {"type": "object", "properties": props, "required": req, "additionalProperties": False}
 
+    @property
+    def full_description(self) -> str:
+        """Description plus return fields (what an MCP outputSchema would document). Same text in every architecture."""
+        ret = RETURNS.get(self.name, DISTRACTOR_RETURNS if self.kind == "distractor" else "")
+        return f"{self.description} Returns {ret}" if ret else self.description
+
     def openai_schema(self) -> dict[str, Any]:
-        return {"type": "function", "function": {"name": self.name, "description": self.description,
+        return {"type": "function", "function": {"name": self.name, "description": self.full_description,
                                                  "parameters": self.input_schema()}}
 
     def python_stub(self) -> str:
@@ -42,8 +48,28 @@ class Tool:
             f"{k}: {_PY_TYPES.get(v.get('type'), 'str')}" + ("" if v.get("required") else " = None")
             for k, v in sorted(self.params.items(), key=lambda kv: not kv[1].get("required"))
         )
-        return f'def {self.name}({args}) -> dict:\n    """{self.description}"""'
+        return f'def {self.name}({args}) -> dict:\n    """{self.full_description}"""'
 
+
+RETURNS: dict[str, str] = {
+    "support__get_ticket": "{ticket_id, customer_id, subject, priority, status, opened_at, assignee, description, history[]}.",
+    "crm__get_customer": "{customer_id, company_name, tier, account_manager_id, billing_address, shipping_address, contacts[], created_at, tags[], notes}.",
+    "crm__search_customers": "{results: [{customer_id, company_name, tier}], total}.",
+    "hr__get_employee": "{employee_id, full_name, email, title, team, office, phone, skills[]}.",
+    "orders__list_orders": "{orders: [{order_id, customer_id, placed_at, lines: [{sku, qty}], order_total, currency, channel, po_number, shipping_address}], count}, sorted by placed_at ascending.",
+    "logistics__get_shipment": "{order_id, carrier, tracking_number, promised_date, delivered_date, events[]}.",
+    "billing__list_invoices": "{invoices: [{invoice_id, customer_id, issued_at, due_at, status, amount, currency, line_items[], payment_terms}], count}.",
+    "catalog__get_product": "{sku, name, unit_price, weight_kg, dimensions_cm, warehouse_stock, compliance[]}.",
+    "support__get_ticket_summary": "{ticket_id, subject, severity (S1-S4), state}.",
+    "crm__get_account_owner": "{customer_id, sales_owner, role}.",
+    "orders__list_recent_orders": "{orders: [...], count, note}.",
+    "billing__get_account_balance": "{customer_id, outstanding_balance, currency}.",
+    "logistics__get_tracking": "{tracking_number, events[]}.",
+    "hr__search_directory": "{people: [{employee_id, full_name, title}]}.",
+    "crm__get_contact": "{contact: {name, role, email}, customer_id}.",
+    "catalog__search_products": "{products: [{sku, name}]}.",
+}
+DISTRACTOR_RETURNS = "{tool, request, items: [{id, title, updated_at, owner}]}."
 
 _PY_TYPES = {"string": "str", "integer": "int", "number": "float", "boolean": "bool"}
 
