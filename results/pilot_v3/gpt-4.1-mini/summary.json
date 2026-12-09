@@ -1,0 +1,706 @@
+{
+ "source": "results/pilot_v3/gpt-4.1-mini/runs.jsonl",
+ "runs": 36,
+ "infra_errors": 0,
+ "prices_usd_per_mtok": {
+  "gpt-4.1-mini": [
+   0.4,
+   0.1,
+   1.6
+  ],
+  "gpt-4.1": [
+   2.0,
+   0.5,
+   8.0
+  ]
+ },
+ "cells": [
+  {
+   "model": "gpt-4.1-mini",
+   "arch": "code_mode",
+   "tier": 8,
+   "shape": "fanout",
+   "n": 2,
+   "accuracy": 0.5,
+   "accuracy_ci": [
+    0.09452865480086614,
+    0.9054713451991339
+   ],
+   "prompt_tokens_mean": 9332.0,
+   "prompt_tokens_ci": [
+    4295.0,
+    14369.0
+   ],
+   "peak_prompt_tokens_mean": 2595.5,
+   "completion_tokens_mean": 1068.0,
+   "cached_share": 0.5486498071153022,
+   "cost_mean": 0.0039056000000000004,
+   "cost_ci": [
+    0.0021164,
+    0.005694800000000001
+   ],
+   "cost_per_correct": 0.007811200000000001,
+   "model_calls_mean": 6.0,
+   "tool_calls_mean": 15.0,
+   "wall_p50": 11.449,
+   "wall_p95": 30.532,
+   "wall_p99": 30.532,
+   "ttft_p50": 0.9059764589983388,
+   "failures": {
+    "sandbox_error": 1
+   }
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "arch": "code_mode",
+   "tier": 8,
+   "shape": "multi",
+   "n": 2,
+   "accuracy": 0.5,
+   "accuracy_ci": [
+    0.09452865480086614,
+    0.9054713451991339
+   ],
+   "prompt_tokens_mean": 16179.0,
+   "prompt_tokens_ci": [
+    12038.0,
+    20320.0
+   ],
+   "peak_prompt_tokens_mean": 2402.0,
+   "completion_tokens_mean": 1112.0,
+   "cached_share": 0.6843439025897768,
+   "cost_mean": 0.0049292,
+   "cost_ci": [
+    0.0040248,
+    0.0058336
+   ],
+   "cost_per_correct": 0.0098584,
+   "model_calls_mean": 11.0,
+   "tool_calls_mean": 9.0,
+   "wall_p50": 18.672,
+   "wall_p95": 32.213,
+   "wall_p99": 32.213,
+   "ttft_p50": 0.9031059579938301,
+   "failures": {
+    "sandbox_error": 1
+   }
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "arch": "code_mode",
+   "tier": 8,
+   "shape": "single",
+   "n": 2,
+   "accuracy": 1.0,
+   "accuracy_ci": [
+    0.34237195288961925,
+    1.0
+   ],
+   "prompt_tokens_mean": 1448.0,
+   "prompt_tokens_ci": [
+    1446.0,
+    1450.0
+   ],
+   "peak_prompt_tokens_mean": 609.5,
+   "completion_tokens_mean": 66.5,
+   "cached_share": 0.0,
+   "cost_mean": 0.0006856,
+   "cost_ci": [
+    0.0006808,
+    0.0006904
+   ],
+   "cost_per_correct": 0.0006856,
+   "model_calls_mean": 3.0,
+   "tool_calls_mean": 1.0,
+   "wall_p50": 3.349,
+   "wall_p95": 3.821,
+   "wall_p99": 3.821,
+   "ttft_p50": 0.8495740419966751,
+   "failures": {}
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "arch": "code_mode",
+   "tier": 120,
+   "shape": "fanout",
+   "n": 2,
+   "accuracy": 0.5,
+   "accuracy_ci": [
+    0.09452865480086614,
+    0.9054713451991339
+   ],
+   "prompt_tokens_mean": 4509.0,
+   "prompt_tokens_ci": [
+    1811.0,
+    7207.0
+   ],
+   "peak_prompt_tokens_mean": 1489.5,
+   "completion_tokens_mean": 655.0,
+   "cached_share": 0.36903969838101575,
+   "cost_mean": 0.0023524,
+   "cost_ci": [
+    0.0016156000000000002,
+    0.0030892
+   ],
+   "cost_per_correct": 0.0047048,
+   "model_calls_mean": 4.5,
+   "tool_calls_mean": 19.5,
+   "wall_p50": 11.009,
+   "wall_p95": 15.876,
+   "wall_p99": 15.876,
+   "ttft_p50": 1.0930512499980978,
+   "failures": {
+    "wrong_answer": 1
+   }
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "arch": "code_mode",
+   "tier": 120,
+   "shape": "multi",
+   "n": 2,
+   "accuracy": 0.0,
+   "accuracy_ci": [
+    0.0,
+    0.6576280471103807
+   ],
+   "prompt_tokens_mean": 29113.5,
+   "prompt_tokens_ci": [
+    24943.0,
+    33284.0
+   ],
+   "peak_prompt_tokens_mean": 4376.5,
+   "completion_tokens_mean": 1499.0,
+   "cached_share": 0.7803939753035534,
+   "cost_mean": 0.007227800000000001,
+   "cost_ci": [
+    0.007113200000000001,
+    0.007342400000000001
+   ],
+   "cost_per_correct": null,
+   "model_calls_mean": 11.5,
+   "tool_calls_mean": 6.0,
+   "wall_p50": 33.012,
+   "wall_p95": 34.226,
+   "wall_p99": 34.226,
+   "ttft_p50": 1.0924340830024448,
+   "failures": {
+    "wrong_tool": 1,
+    "sandbox_error": 1
+   }
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "arch": "code_mode",
+   "tier": 120,
+   "shape": "single",
+   "n": 2,
+   "accuracy": 1.0,
+   "accuracy_ci": [
+    0.34237195288961925,
+    1.0
+   ],
+   "prompt_tokens_mean": 2237.5,
+   "prompt_tokens_ci": [
+    2162.0,
+    2313.0
+   ],
+   "peak_prompt_tokens_mean": 915.0,
+   "completion_tokens_mean": 138.5,
+   "cached_share": 0.0,
+   "cost_mean": 0.0011166000000000001,
+   "cost_ci": [
+    0.001044,
+    0.0011892
+   ],
+   "cost_per_correct": 0.0011166000000000001,
+   "model_calls_mean": 4.0,
+   "tool_calls_mean": 1.0,
+   "wall_p50": 5.341,
+   "wall_p95": 5.537,
+   "wall_p99": 5.537,
+   "ttft_p50": 0.8471845419990132,
+   "failures": {}
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "arch": "eager",
+   "tier": 8,
+   "shape": "fanout",
+   "n": 2,
+   "accuracy": 0.0,
+   "accuracy_ci": [
+    0.0,
+    0.6576280471103807
+   ],
+   "prompt_tokens_mean": 14441.5,
+   "prompt_tokens_ci": [
+    11405.0,
+    17478.0
+   ],
+   "peak_prompt_tokens_mean": 9615.0,
+   "completion_tokens_mean": 1038.0,
+   "cached_share": 0.3190804279333864,
+   "cost_mean": 0.0060550000000000005,
+   "cost_ci": [
+    0.0047124,
+    0.007397600000000001
+   ],
+   "cost_per_correct": null,
+   "model_calls_mean": 3.0,
+   "tool_calls_mean": 31.5,
+   "wall_p50": 17.251,
+   "wall_p95": 26.571,
+   "wall_p99": 26.571,
+   "ttft_p50": 1.0564157500048168,
+   "failures": {
+    "wrong_answer": 2
+   }
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "arch": "eager",
+   "tier": 8,
+   "shape": "multi",
+   "n": 2,
+   "accuracy": 0.5,
+   "accuracy_ci": [
+    0.09452865480086614,
+    0.9054713451991339
+   ],
+   "prompt_tokens_mean": 10759.5,
+   "prompt_tokens_ci": [
+    9086.0,
+    12433.0
+   ],
+   "peak_prompt_tokens_mean": 3898.0,
+   "completion_tokens_mean": 351.5,
+   "cached_share": 0.4758585436126214,
+   "cost_mean": 0.0033302,
+   "cost_ci": [
+    0.0031928,
+    0.0034676
+   ],
+   "cost_per_correct": 0.0066604,
+   "model_calls_mean": 4.5,
+   "tool_calls_mean": 8.0,
+   "wall_p50": 10.088,
+   "wall_p95": 10.898,
+   "wall_p99": 10.898,
+   "ttft_p50": 1.1528136250053649,
+   "failures": {
+    "wrong_answer": 1
+   }
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "arch": "eager",
+   "tier": 8,
+   "shape": "single",
+   "n": 2,
+   "accuracy": 1.0,
+   "accuracy_ci": [
+    0.34237195288961925,
+    1.0
+   ],
+   "prompt_tokens_mean": 1584.5,
+   "prompt_tokens_ci": [
+    1574.0,
+    1595.0
+   ],
+   "peak_prompt_tokens_mean": 888.5,
+   "completion_tokens_mean": 36.0,
+   "cached_share": 0.0,
+   "cost_mean": 0.0006914,
+   "cost_ci": [
+    0.0006872,
+    0.0006956
+   ],
+   "cost_per_correct": 0.0006914,
+   "model_calls_mean": 2.0,
+   "tool_calls_mean": 1.0,
+   "wall_p50": 2.27,
+   "wall_p95": 2.459,
+   "wall_p99": 2.459,
+   "ttft_p50": 0.8300981659995159,
+   "failures": {}
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "arch": "eager",
+   "tier": 120,
+   "shape": "fanout",
+   "n": 2,
+   "accuracy": 0.0,
+   "accuracy_ci": [
+    0.0,
+    0.6576280471103807
+   ],
+   "prompt_tokens_mean": 32072.5,
+   "prompt_tokens_ci": [
+    29036.0,
+    35109.0
+   ],
+   "peak_prompt_tokens_mean": 15492.0,
+   "completion_tokens_mean": 752.0,
+   "cached_share": 0.714381479460597,
+   "cost_mean": 0.0071586,
+   "cost_ci": [
+    0.0059872,
+    0.00833
+   ],
+   "cost_per_correct": null,
+   "model_calls_mean": 3.0,
+   "tool_calls_mean": 31.5,
+   "wall_p50": 10.721,
+   "wall_p95": 15.83,
+   "wall_p99": 15.83,
+   "ttft_p50": 0.937772875004157,
+   "failures": {
+    "wrong_answer": 2
+   }
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "arch": "eager",
+   "tier": 120,
+   "shape": "multi",
+   "n": 2,
+   "accuracy": 1.0,
+   "accuracy_ci": [
+    0.34237195288961925,
+    1.0
+   ],
+   "prompt_tokens_mean": 31727.5,
+   "prompt_tokens_ci": [
+    31679.0,
+    31776.0
+   ],
+   "peak_prompt_tokens_mean": 9467.0,
+   "completion_tokens_mean": 334.0,
+   "cached_share": 0.8895752895752895,
+   "cost_mean": 0.004758200000000001,
+   "cost_ci": [
+    0.004638400000000001,
+    0.004878
+   ],
+   "cost_per_correct": 0.004758200000000001,
+   "model_calls_mean": 4.0,
+   "tool_calls_mean": 9.5,
+   "wall_p50": 7.812,
+   "wall_p95": 9.032,
+   "wall_p99": 9.032,
+   "ttft_p50": 0.9038005839975085,
+   "failures": {}
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "arch": "eager",
+   "tier": 120,
+   "shape": "single",
+   "n": 2,
+   "accuracy": 1.0,
+   "accuracy_ci": [
+    0.34237195288961925,
+    1.0
+   ],
+   "prompt_tokens_mean": 13338.5,
+   "prompt_tokens_ci": [
+    13328.0,
+    13349.0
+   ],
+   "peak_prompt_tokens_mean": 6765.5,
+   "completion_tokens_mean": 36.0,
+   "cached_share": 0.710124826629681,
+   "cost_mean": 0.0025514,
+   "cost_ci": [
+    0.001664,
+    0.0034388
+   ],
+   "cost_per_correct": 0.0025514,
+   "model_calls_mean": 2.0,
+   "tool_calls_mean": 1.0,
+   "wall_p50": 2.156,
+   "wall_p95": 2.584,
+   "wall_p99": 2.584,
+   "ttft_p50": 0.8589862500011805,
+   "failures": {}
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "arch": "tool_search",
+   "tier": 8,
+   "shape": "fanout",
+   "n": 2,
+   "accuracy": 0.0,
+   "accuracy_ci": [
+    0.0,
+    0.6576280471103807
+   ],
+   "prompt_tokens_mean": 20017.5,
+   "prompt_tokens_ci": [
+    18324.0,
+    21711.0
+   ],
+   "peak_prompt_tokens_mean": 10298.5,
+   "completion_tokens_mean": 1189.5,
+   "cached_share": 0.361283876607968,
+   "cost_mean": 0.0077406,
+   "cost_ci": [
+    0.0071056,
+    0.0083756
+   ],
+   "cost_per_correct": null,
+   "model_calls_mean": 5.0,
+   "tool_calls_mean": 43.0,
+   "wall_p50": 16.592,
+   "wall_p95": 30.008,
+   "wall_p99": 30.008,
+   "ttft_p50": 0.868375209000078,
+   "failures": {
+    "wrong_answer": 1,
+    "tool_error": 1
+   }
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "arch": "tool_search",
+   "tier": 8,
+   "shape": "multi",
+   "n": 2,
+   "accuracy": 0.0,
+   "accuracy_ci": [
+    0.0,
+    0.6576280471103807
+   ],
+   "prompt_tokens_mean": 42664.0,
+   "prompt_tokens_ci": [
+    38046.0,
+    47282.0
+   ],
+   "peak_prompt_tokens_mean": 5528.0,
+   "completion_tokens_mean": 610.5,
+   "cached_share": 0.7410463153947122,
+   "cost_mean": 0.0085576,
+   "cost_ci": [
+    0.0074968000000000005,
+    0.0096184
+   ],
+   "cost_per_correct": null,
+   "model_calls_mean": 11.5,
+   "tool_calls_mean": 15.0,
+   "wall_p50": 18.31,
+   "wall_p95": 18.973,
+   "wall_p99": 18.973,
+   "ttft_p50": 0.7878909580031177,
+   "failures": {
+    "tool_error": 2
+   }
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "arch": "tool_search",
+   "tier": 8,
+   "shape": "single",
+   "n": 2,
+   "accuracy": 1.0,
+   "accuracy_ci": [
+    0.34237195288961925,
+    1.0
+   ],
+   "prompt_tokens_mean": 1045.5,
+   "prompt_tokens_ci": [
+    1035.0,
+    1056.0
+   ],
+   "peak_prompt_tokens_mean": 528.5,
+   "completion_tokens_mean": 56.0,
+   "cached_share": 0.0,
+   "cost_mean": 0.0005078,
+   "cost_ci": [
+    0.0005036,
+    0.000512
+   ],
+   "cost_per_correct": 0.0005078,
+   "model_calls_mean": 3.0,
+   "tool_calls_mean": 1.0,
+   "wall_p50": 2.59,
+   "wall_p95": 2.605,
+   "wall_p99": 2.605,
+   "ttft_p50": 0.649639292001666,
+   "failures": {}
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "arch": "tool_search",
+   "tier": 120,
+   "shape": "fanout",
+   "n": 2,
+   "accuracy": 0.0,
+   "accuracy_ci": [
+    0.0,
+    0.6576280471103807
+   ],
+   "prompt_tokens_mean": 15019.0,
+   "prompt_tokens_ci": [
+    11981.0,
+    18057.0
+   ],
+   "peak_prompt_tokens_mean": 9730.5,
+   "completion_tokens_mean": 1148.0,
+   "cached_share": 0.12357680271655902,
+   "cost_mean": 0.0072876,
+   "cost_ci": [
+    0.005314,
+    0.0092612
+   ],
+   "cost_per_correct": null,
+   "model_calls_mean": 4.0,
+   "tool_calls_mean": 31.5,
+   "wall_p50": 18.33,
+   "wall_p95": 22.601,
+   "wall_p99": 22.601,
+   "ttft_p50": 0.751160500003607,
+   "failures": {
+    "wrong_answer": 2
+   }
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "arch": "tool_search",
+   "tier": 120,
+   "shape": "multi",
+   "n": 2,
+   "accuracy": 0.0,
+   "accuracy_ci": [
+    0.0,
+    0.6576280471103807
+   ],
+   "prompt_tokens_mean": 30289.5,
+   "prompt_tokens_ci": [
+    20175.0,
+    40404.0
+   ],
+   "peak_prompt_tokens_mean": 4480.0,
+   "completion_tokens_mean": 406.5,
+   "cached_share": 0.688819557932617,
+   "cost_mean": 0.006507,
+   "cost_ci": [
+    0.004326,
+    0.008688
+   ],
+   "cost_per_correct": null,
+   "model_calls_mean": 11.5,
+   "tool_calls_mean": 12.0,
+   "wall_p50": 10.95,
+   "wall_p95": 16.666,
+   "wall_p99": 16.666,
+   "ttft_p50": 0.7724170000001322,
+   "failures": {
+    "wrong_tool": 1,
+    "no_answer": 1
+   }
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "arch": "tool_search",
+   "tier": 120,
+   "shape": "single",
+   "n": 2,
+   "accuracy": 1.0,
+   "accuracy_ci": [
+    0.34237195288961925,
+    1.0
+   ],
+   "prompt_tokens_mean": 1237.5,
+   "prompt_tokens_ci": [
+    1227.0,
+    1248.0
+   ],
+   "peak_prompt_tokens_mean": 624.5,
+   "completion_tokens_mean": 56.0,
+   "cached_share": 0.0,
+   "cost_mean": 0.0005846,
+   "cost_ci": [
+    0.0005804,
+    0.0005888000000000001
+   ],
+   "cost_per_correct": 0.0005846,
+   "model_calls_mean": 3.0,
+   "tool_calls_mean": 1.0,
+   "wall_p50": 2.422,
+   "wall_p95": 2.529,
+   "wall_p99": 2.529,
+   "ttft_p50": 0.6526522080021095,
+   "failures": {}
+  }
+ ],
+ "crossovers": [
+  {
+   "model": "gpt-4.1-mini",
+   "shape": "fanout",
+   "alt": "tool_search",
+   "metric": "cost",
+   "crossover_tier": null,
+   "wins_by_tier": {
+    "8": false,
+    "120": false
+   }
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "shape": "fanout",
+   "alt": "code_mode",
+   "metric": "cost",
+   "crossover_tier": 120,
+   "wins_by_tier": {
+    "8": false,
+    "120": true
+   }
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "shape": "multi",
+   "alt": "tool_search",
+   "metric": "cost",
+   "crossover_tier": null,
+   "wins_by_tier": {
+    "8": false,
+    "120": false
+   }
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "shape": "multi",
+   "alt": "code_mode",
+   "metric": "cost",
+   "crossover_tier": null,
+   "wins_by_tier": {
+    "8": false,
+    "120": false
+   }
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "shape": "single",
+   "alt": "tool_search",
+   "metric": "cost",
+   "crossover_tier": 8,
+   "wins_by_tier": {
+    "8": true,
+    "120": true
+   }
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "shape": "single",
+   "alt": "code_mode",
+   "metric": "cost",
+   "crossover_tier": 120,
+   "wins_by_tier": {
+    "8": false,
+    "120": true
+   }
+  }
+ ]
+}
