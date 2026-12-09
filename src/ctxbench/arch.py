@@ -12,6 +12,7 @@ from __future__ import annotations
 import json
 import math
 import re
+import os
 from collections import Counter
 from dataclasses import dataclass, field
 from typing import Any
@@ -21,6 +22,11 @@ from ctxbench.tools import Tool, call_tool
 
 ARCHS = ("eager", "tool_search", "code_mode")
 SEARCH_TOP_K = 5
+
+
+def tool_search_k() -> int:
+    """Top-k for the Tool Search arm only (sensitivity runs set CTXBENCH_SEARCH_K); Code Mode keeps SEARCH_TOP_K."""
+    return int(os.environ.get("CTXBENCH_SEARCH_K", SEARCH_TOP_K))
 
 SUBMIT = {"type": "function", "function": {
     "name": "submit_answer",
@@ -139,7 +145,7 @@ class ToolSearch(Architecture):
 
     def handle(self, name: str, args: dict[str, Any]) -> StepResult:
         if name == "search_tools":
-            hits = self.index.search(str(args.get("query", "")))
+            hits = self.index.search(str(args.get("query", "")), k=tool_search_k())
             for t in hits:
                 if t not in self.loaded:
                     self.loaded.append(t)

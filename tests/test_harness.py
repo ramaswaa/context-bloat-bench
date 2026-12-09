@@ -181,3 +181,14 @@ def test_sandbox_timeout_restarts_with_fresh_state(monkeypatch: pytest.MonkeyPat
         sb.run("a = 5")
         assert sb.run("while True: pass").timed_out
         assert "NameError" in sb.run("a").error
+
+
+def test_tool_search_k_env_only_affects_tool_search(monkeypatch):
+    from ctxbench.arch import make_arch, tool_search_k, SEARCH_TOP_K
+    from ctxbench.tools import catalogue
+    assert tool_search_k() == SEARCH_TOP_K
+    monkeypatch.setenv("CTXBENCH_SEARCH_K", "10")
+    assert tool_search_k() == 10
+    ts = make_arch("tool_search", catalogue(120))
+    ts.handle("search_tools", {"query": "customer account manager employee"})
+    assert len(ts.loaded) > SEARCH_TOP_K
