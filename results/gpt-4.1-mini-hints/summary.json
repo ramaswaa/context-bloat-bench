@@ -1,0 +1,596 @@
+{
+ "source": "results/gpt-4.1-mini-hints/runs.jsonl",
+ "runs": 180,
+ "infra_errors": 0,
+ "prices_usd_per_mtok": {
+  "gpt-4.1-mini": [
+   0.4,
+   0.1,
+   1.6
+  ],
+  "gpt-4.1": [
+   2.0,
+   0.5,
+   8.0
+  ]
+ },
+ "cells": [
+  {
+   "model": "gpt-4.1-mini",
+   "arch": "code_mode",
+   "tier": 8,
+   "shape": "multi",
+   "n": 12,
+   "accuracy": 0.5,
+   "accuracy_ci": [
+    0.2537781703934222,
+    0.7462218296065778
+   ],
+   "prompt_tokens_mean": 7469.0,
+   "prompt_tokens_ci": [
+    3902.5833333333335,
+    11860.416666666666
+   ],
+   "peak_prompt_tokens_mean": 1810.1666666666667,
+   "completion_tokens_mean": 557.5,
+   "cached_share": 0.504128174231267,
+   "cost_mean": 0.0027500000000000003,
+   "cost_ci": [
+    0.0018414,
+    0.003730566666666667
+   ],
+   "cost_per_correct": 0.0055000000000000005,
+   "model_calls_mean": 5.833333333333333,
+   "tool_calls_mean": 4.166666666666667,
+   "wall_p50": 14.426,
+   "wall_p95": 33.987,
+   "wall_p99": 33.987,
+   "ttft_p50": 1.0440094160003355,
+   "failures": {
+    "sandbox_error": 2,
+    "wrong_answer": 4
+   }
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "arch": "code_mode",
+   "tier": 16,
+   "shape": "multi",
+   "n": 12,
+   "accuracy": 0.3333333333333333,
+   "accuracy_ci": [
+    0.13811783989736134,
+    0.609382412602386
+   ],
+   "prompt_tokens_mean": 11375.583333333334,
+   "prompt_tokens_ci": [
+    5358.833333333333,
+    17990.75
+   ],
+   "peak_prompt_tokens_mean": 2228.3333333333335,
+   "completion_tokens_mean": 653.3333333333334,
+   "cached_share": 0.5898012556132652,
+   "cost_mean": 0.003582766666666667,
+   "cost_ci": [
+    0.0021770333333333333,
+    0.005134633333333333
+   ],
+   "cost_per_correct": 0.0107483,
+   "model_calls_mean": 7.083333333333333,
+   "tool_calls_mean": 4.0,
+   "wall_p50": 13.106,
+   "wall_p95": 37.266,
+   "wall_p99": 37.266,
+   "ttft_p50": 1.0409644589963136,
+   "failures": {
+    "wrong_answer": 4,
+    "no_answer": 2,
+    "sandbox_error": 2
+   }
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "arch": "code_mode",
+   "tier": 32,
+   "shape": "multi",
+   "n": 12,
+   "accuracy": 0.08333333333333333,
+   "accuracy_ci": [
+    0.014864709450773478,
+    0.35388592179859524
+   ],
+   "prompt_tokens_mean": 12630.0,
+   "prompt_tokens_ci": [
+    6837.416666666667,
+    18937.833333333332
+   ],
+   "peak_prompt_tokens_mean": 1906.8333333333333,
+   "completion_tokens_mean": 572.5833333333334,
+   "cached_share": 0.5455793085246767,
+   "cost_mean": 0.0039009333333333337,
+   "cost_ci": [
+    0.0024207333333333336,
+    0.0054280333333333345
+   ],
+   "cost_per_correct": 0.046811200000000004,
+   "model_calls_mean": 8.75,
+   "tool_calls_mean": 4.416666666666667,
+   "wall_p50": 18.564,
+   "wall_p95": 34.292,
+   "wall_p99": 34.292,
+   "ttft_p50": 1.0378320419986267,
+   "failures": {
+    "sandbox_error": 3,
+    "wrong_answer": 5,
+    "no_answer": 3
+   }
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "arch": "code_mode",
+   "tier": 64,
+   "shape": "multi",
+   "n": 12,
+   "accuracy": 0.25,
+   "accuracy_ci": [
+    0.08894003962896138,
+    0.53231033912066
+   ],
+   "prompt_tokens_mean": 13761.666666666666,
+   "prompt_tokens_ci": [
+    7577.25,
+    19848.333333333332
+   ],
+   "peak_prompt_tokens_mean": 2129.5833333333335,
+   "completion_tokens_mean": 522.0,
+   "cached_share": 0.582875136248032,
+   "cost_mean": 0.003933466666666667,
+   "cost_ci": [
+    0.0024621333333333336,
+    0.005332533333333334
+   ],
+   "cost_per_correct": 0.01573386666666667,
+   "model_calls_mean": 9.0,
+   "tool_calls_mean": 5.25,
+   "wall_p50": 14.997,
+   "wall_p95": 29.217,
+   "wall_p99": 29.217,
+   "ttft_p50": 1.018235541996546,
+   "failures": {
+    "wrong_tool": 3,
+    "wrong_answer": 3,
+    "sandbox_error": 1,
+    "no_answer": 2
+   }
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "arch": "code_mode",
+   "tier": 120,
+   "shape": "multi",
+   "n": 12,
+   "accuracy": 0.25,
+   "accuracy_ci": [
+    0.08894003962896138,
+    0.53231033912066
+   ],
+   "prompt_tokens_mean": 15189.416666666666,
+   "prompt_tokens_ci": [
+    8243.333333333334,
+    22448.75
+   ],
+   "peak_prompt_tokens_mean": 2519.3333333333335,
+   "completion_tokens_mean": 717.6666666666666,
+   "cached_share": 0.6144629210031107,
+   "cost_mean": 0.004424033333333333,
+   "cost_ci": [
+    0.0028661,
+    0.005915566666666667
+   ],
+   "cost_per_correct": 0.017696133333333332,
+   "model_calls_mean": 8.833333333333334,
+   "tool_calls_mean": 5.5,
+   "wall_p50": 17.101,
+   "wall_p95": 34.826,
+   "wall_p99": 34.826,
+   "ttft_p50": 1.0431150830045226,
+   "failures": {
+    "wrong_answer": 4,
+    "wrong_tool": 2,
+    "sandbox_error": 1,
+    "no_answer": 2
+   }
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "arch": "eager",
+   "tier": 8,
+   "shape": "multi",
+   "n": 12,
+   "accuracy": 0.6666666666666666,
+   "accuracy_ci": [
+    0.3906175873976139,
+    0.8618821601026385
+   ],
+   "prompt_tokens_mean": 12376.5,
+   "prompt_tokens_ci": [
+    11569.75,
+    13106.916666666666
+   ],
+   "peak_prompt_tokens_mean": 3791.75,
+   "completion_tokens_mean": 319.3333333333333,
+   "cached_share": 0.46453628516408785,
+   "cost_mean": 0.003736733333333334,
+   "cost_ci": [
+    0.0033834666666666667,
+    0.004085500000000001
+   ],
+   "cost_per_correct": 0.005605100000000001,
+   "model_calls_mean": 6.083333333333333,
+   "tool_calls_mean": 8.0,
+   "wall_p50": 11.673,
+   "wall_p95": 14.725,
+   "wall_p99": 14.725,
+   "ttft_p50": 1.0467658749985276,
+   "failures": {
+    "wrong_answer": 4
+   }
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "arch": "eager",
+   "tier": 16,
+   "shape": "multi",
+   "n": 12,
+   "accuracy": 0.8333333333333334,
+   "accuracy_ci": [
+    0.5519636426153274,
+    0.9530358523851776
+   ],
+   "prompt_tokens_mean": 13650.333333333334,
+   "prompt_tokens_ci": [
+    12034.083333333334,
+    15530.833333333334
+   ],
+   "peak_prompt_tokens_mean": 4686.666666666667,
+   "completion_tokens_mean": 312.0833333333333,
+   "cached_share": 0.6985909989988035,
+   "cost_mean": 0.0030986666666666667,
+   "cost_ci": [
+    0.0027916,
+    0.003448633333333333
+   ],
+   "cost_per_correct": 0.0037184,
+   "model_calls_mean": 4.5,
+   "tool_calls_mean": 9.25,
+   "wall_p50": 8.356,
+   "wall_p95": 12.574,
+   "wall_p99": 12.574,
+   "ttft_p50": 1.5437327920008102,
+   "failures": {
+    "wrong_answer": 2
+   }
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "arch": "eager",
+   "tier": 32,
+   "shape": "multi",
+   "n": 12,
+   "accuracy": 0.6666666666666666,
+   "accuracy_ci": [
+    0.3906175873976139,
+    0.8618821601026385
+   ],
+   "prompt_tokens_mean": 19740.416666666668,
+   "prompt_tokens_ci": [
+    16592.0,
+    23625.25
+   ],
+   "peak_prompt_tokens_mean": 5368.25,
+   "completion_tokens_mean": 307.9166666666667,
+   "cached_share": 0.8067374464402558,
+   "cost_mean": 0.0036112333333333333,
+   "cost_ci": [
+    0.0029674000000000002,
+    0.004405266666666667
+   ],
+   "cost_per_correct": 0.00541685,
+   "model_calls_mean": 5.083333333333333,
+   "tool_calls_mean": 9.166666666666666,
+   "wall_p50": 9.485,
+   "wall_p95": 15.203,
+   "wall_p99": 15.203,
+   "ttft_p50": 1.147525084001245,
+   "failures": {
+    "wrong_answer": 3,
+    "wrong_tool": 1
+   }
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "arch": "eager",
+   "tier": 64,
+   "shape": "multi",
+   "n": 12,
+   "accuracy": 0.6666666666666666,
+   "accuracy_ci": [
+    0.3906175873976139,
+    0.8618821601026385
+   ],
+   "prompt_tokens_mean": 29342.166666666668,
+   "prompt_tokens_ci": [
+    22666.333333333332,
+    40037.666666666664
+   ],
+   "peak_prompt_tokens_mean": 7021.666666666667,
+   "completion_tokens_mean": 348.75,
+   "cached_share": 0.8182990349497027,
+   "cost_mean": 0.005091666666666667,
+   "cost_ci": [
+    0.004269166666666667,
+    0.0062852
+   ],
+   "cost_per_correct": 0.0076375,
+   "model_calls_mean": 5.166666666666667,
+   "tool_calls_mean": 9.166666666666666,
+   "wall_p50": 10.712,
+   "wall_p95": 18.347,
+   "wall_p99": 18.347,
+   "ttft_p50": 1.1226299999980256,
+   "failures": {
+    "wrong_tool": 1,
+    "wrong_answer": 3
+   }
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "arch": "eager",
+   "tier": 120,
+   "shape": "multi",
+   "n": 12,
+   "accuracy": 0.5833333333333334,
+   "accuracy_ci": [
+    0.3195073356553728,
+    0.8067425380947535
+   ],
+   "prompt_tokens_mean": 42157.416666666664,
+   "prompt_tokens_ci": [
+    36417.666666666664,
+    48977.583333333336
+   ],
+   "peak_prompt_tokens_mean": 9923.333333333334,
+   "completion_tokens_mean": 336.5,
+   "cached_share": 0.8908831779303364,
+   "cost_mean": 0.006134166666666666,
+   "cost_ci": [
+    0.0052989333333333345,
+    0.0070349666666666665
+   ],
+   "cost_per_correct": 0.010515714285714284,
+   "model_calls_mean": 5.083333333333333,
+   "tool_calls_mean": 8.833333333333334,
+   "wall_p50": 11.004,
+   "wall_p95": 18.206,
+   "wall_p99": 18.206,
+   "ttft_p50": 1.3400688749970868,
+   "failures": {
+    "wrong_answer": 5
+   }
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "arch": "tool_search",
+   "tier": 8,
+   "shape": "multi",
+   "n": 12,
+   "accuracy": 0.5833333333333334,
+   "accuracy_ci": [
+    0.3195073356553728,
+    0.8067425380947535
+   ],
+   "prompt_tokens_mean": 24809.416666666668,
+   "prompt_tokens_ci": [
+    14749.583333333334,
+    40605.083333333336
+   ],
+   "peak_prompt_tokens_mean": 6676.0,
+   "completion_tokens_mean": 419.6666666666667,
+   "cached_share": 0.5989123753413522,
+   "cost_mean": 0.006137633333333333,
+   "cost_ci": [
+    0.004336233333333334,
+    0.008917933333333334
+   ],
+   "cost_per_correct": 0.010521657142857143,
+   "model_calls_mean": 6.666666666666667,
+   "tool_calls_mean": 8.166666666666666,
+   "wall_p50": 14.034,
+   "wall_p95": 74.273,
+   "wall_p99": 74.273,
+   "ttft_p50": 1.0290252080012579,
+   "failures": {
+    "wrong_answer": 5
+   }
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "arch": "tool_search",
+   "tier": 16,
+   "shape": "multi",
+   "n": 12,
+   "accuracy": 0.5,
+   "accuracy_ci": [
+    0.2537781703934222,
+    0.7462218296065778
+   ],
+   "prompt_tokens_mean": 16813.833333333332,
+   "prompt_tokens_ci": [
+    13534.666666666666,
+    20776.083333333332
+   ],
+   "peak_prompt_tokens_mean": 4574.25,
+   "completion_tokens_mean": 365.4166666666667,
+   "cached_share": 0.5062498141411338,
+   "cost_mean": 0.004756600000000001,
+   "cost_ci": [
+    0.003927300000000001,
+    0.005775433333333333
+   ],
+   "cost_per_correct": 0.009513200000000001,
+   "model_calls_mean": 7.083333333333333,
+   "tool_calls_mean": 7.25,
+   "wall_p50": 12.065,
+   "wall_p95": 17.342,
+   "wall_p99": 17.342,
+   "ttft_p50": 0.8516736669989768,
+   "failures": {
+    "tool_error": 2,
+    "wrong_answer": 4
+   }
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "arch": "tool_search",
+   "tier": 32,
+   "shape": "multi",
+   "n": 12,
+   "accuracy": 0.3333333333333333,
+   "accuracy_ci": [
+    0.13811783989736134,
+    0.609382412602386
+   ],
+   "prompt_tokens_mean": 22546.583333333332,
+   "prompt_tokens_ci": [
+    13883.166666666666,
+    33228.583333333336
+   ],
+   "peak_prompt_tokens_mean": 4210.25,
+   "completion_tokens_mean": 373.6666666666667,
+   "cached_share": 0.6050879845061521,
+   "cost_mean": 0.0055237,
+   "cost_ci": [
+    0.004103866666666667,
+    0.007001233333333333
+   ],
+   "cost_per_correct": 0.016571100000000002,
+   "model_calls_mean": 8.833333333333334,
+   "tool_calls_mean": 9.5,
+   "wall_p50": 16.768,
+   "wall_p95": 30.71,
+   "wall_p99": 30.71,
+   "ttft_p50": 0.9908626249962253,
+   "failures": {
+    "wrong_tool": 3,
+    "no_answer": 2,
+    "tool_error": 1,
+    "wrong_answer": 2
+   }
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "arch": "tool_search",
+   "tier": 64,
+   "shape": "multi",
+   "n": 12,
+   "accuracy": 0.16666666666666666,
+   "accuracy_ci": [
+    0.04696414761482223,
+    0.44803635738467273
+   ],
+   "prompt_tokens_mean": 19767.833333333332,
+   "prompt_tokens_ci": [
+    10924.916666666666,
+    34157.083333333336
+   ],
+   "peak_prompt_tokens_mean": 3743.5,
+   "completion_tokens_mean": 372.5,
+   "cached_share": 0.5671166120043505,
+   "cost_mean": 0.005139933333333333,
+   "cost_ci": [
+    0.0032496333333333336,
+    0.007788866666666667
+   ],
+   "cost_per_correct": 0.0308396,
+   "model_calls_mean": 8.166666666666666,
+   "tool_calls_mean": 8.75,
+   "wall_p50": 11.596,
+   "wall_p95": 27.254,
+   "wall_p99": 27.254,
+   "ttft_p50": 0.8304872919979971,
+   "failures": {
+    "tool_error": 1,
+    "wrong_answer": 6,
+    "wrong_tool": 2,
+    "no_answer": 1
+   }
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "arch": "tool_search",
+   "tier": 120,
+   "shape": "multi",
+   "n": 12,
+   "accuracy": 0.4166666666666667,
+   "accuracy_ci": [
+    0.19325746190524656,
+    0.6804926643446272
+   ],
+   "prompt_tokens_mean": 24498.333333333332,
+   "prompt_tokens_ci": [
+    16470.833333333332,
+    32654.166666666668
+   ],
+   "peak_prompt_tokens_mean": 4318.083333333333,
+   "completion_tokens_mean": 410.75,
+   "cached_share": 0.5621062657323628,
+   "cost_mean": 0.006325333333333335,
+   "cost_ci": [
+    0.004581333333333334,
+    0.008077433333333333
+   ],
+   "cost_per_correct": 0.015180800000000003,
+   "model_calls_mean": 9.166666666666666,
+   "tool_calls_mean": 9.25,
+   "wall_p50": 14.219,
+   "wall_p95": 30.505,
+   "wall_p99": 30.505,
+   "ttft_p50": 0.881194041998242,
+   "failures": {
+    "wrong_answer": 3,
+    "tool_error": 2,
+    "wrong_tool": 2
+   }
+  }
+ ],
+ "crossovers": [
+  {
+   "model": "gpt-4.1-mini",
+   "shape": "multi",
+   "alt": "tool_search",
+   "metric": "cost",
+   "crossover_tier": null,
+   "wins_by_tier": {
+    "8": false,
+    "16": false,
+    "32": false,
+    "64": false,
+    "120": false
+   }
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "shape": "multi",
+   "alt": "code_mode",
+   "metric": "cost",
+   "crossover_tier": 120,
+   "wins_by_tier": {
+    "8": false,
+    "16": false,
+    "32": false,
+    "64": false,
+    "120": true
+   }
+  }
+ ]
+}

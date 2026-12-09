@@ -74,7 +74,7 @@ Any OpenAI-compatible endpoint works (`--base-url`, e.g. vLLM or Ollama serving 
 
 Cost crossovers for fan-out and multi-hop are not meaningful where the cheaper strategy fails: Code Mode is the only strategy with any correct fan-out answers ($0.0062-0.0080 per correct answer), and Eager has the lowest cost per correct multi-hop answer at every tier.
 
-**What this does and does not show.** One model, one synthetic domain, 12 tasks, client-side BM25 retrieval. Tool Search's multi-hop collapse is a statement about *this* retriever; a provider's native tool search may do better. Loading more per search did not help (next section). No architecture wins everywhere: the shape of the task decides.
+**What this does and does not show.** One model, one synthetic domain, 12 tasks, client-side BM25 retrieval. Tool Search's multi-hop collapse is a statement about *this* retriever and tool text: loading more per search did not help, rewriting three tool descriptions for search lifted it from 1/60 to 24/60 (next sections). No architecture wins everywhere: the shape of the task decides.
 
 
 ## Limitations
@@ -106,7 +106,23 @@ Same 180 Tool Search runs with the top 10 loaded per search instead of 5 (`./run
 | Runs whose searches return `hr__get_employee` | 9/60 | 60/60 |
 | Runs whose searches return all three needed tools | 5/60 | 37/60 |
 
-This isolates retrieval: the same queries find the tool once its description names the question it answers. It is a replay, not a run (the model's later queries depended on what earlier searches returned), so it says nothing yet about accuracy. `./run_hints.sh` measures that: multi-hop, all three architectures with the new text, 180 runs.
+This isolates retrieval: the same queries find the tool once its description names the question it answers. It is a replay, not a run (the model's later queries depended on what earlier searches returned), so on its own it says nothing about accuracy.
+
+### Accuracy with the new tool text
+
+`./run_hints.sh`: multi-hop only, all three architectures with the "Use for:" lines, top 5 per search, 180 runs, $0.82, 0 API errors (`results/gpt-4.1-mini-hints/`).
+
+| Multi-hop, correct of 60 | Original text | "Use for:" lines | Fisher p |
+|---|---|---|---|
+| Eager | 45 | 41 | 0.54 |
+| Tool Search | 1 | **24** | 1e-7 |
+| Code Mode | 19 | 17 | 0.84 |
+
+- **Tool Search recovered most of the gap.** The employee lookup was called in 59/60 runs (was 9) and the account-owner look-alike in 2 (was 38). Wrong account manager fell from 36 runs to 1. It is still below Eager (24 vs 41 on the same text).
+- **What remains is a different error.** 29 of its 36 misses get the highest unit price on the latest order wrong, the same field Eager misses (19 runs). Mean prompt tokens per run fell from 32k to 22k.
+- **Eager and Code Mode did not change** within noise. Code Mode's errors are the ones seen in the pilots: guessed function names and placeholder answers.
+
+So for this model and catalogue, Tool Search's multi-hop collapse was mostly a retrieval failure caused by tool text that did not name the question the tool answers. It is one model, one domain and one wording of the fix; the three "Use for:" lines are in `src/ctxbench/tools.py`.
 
 - **Tool Search is client-side BM25**, not a provider's native tool search. Retrieval quality is part of what is measured.
 - **Code Mode is a persistent REPL per run**: variables persist across `execute_python` calls and a final expression is echoed, like a notebook. The first pilot used a fresh interpreter per call; transcripts showed the model reusing variables and burning its 16-turn budget on `NameError`s, which measured our sandbox, not Code Mode. That pilot is kept in `results/debug/code_mode/`.

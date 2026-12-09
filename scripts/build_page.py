@@ -56,6 +56,27 @@ def story(r: dict, title: str, lesson: str, limit: int = 14) -> dict:
             "tokens": r["prompt_tokens"], "calls": r["model_calls"], "steps": keep}
 
 
+def variants(base_dir: Path) -> list[dict]:
+    """Multi-hop accuracy per architecture for the main sweep and the follow-up runs, if their files exist."""
+    out = []
+    for label, folder in (("Main sweep: top 5, original descriptions", base_dir),
+                          ("Tool Search loading top 10", base_dir.parent / f"{base_dir.name}-ts-k10"),
+                          ("Top 5, with “Use for:” lines on 3 tools", base_dir.parent / f"{base_dir.name}-hints")):
+        f = folder / "runs.jsonl"
+        if not f.exists():
+            continue
+        rs = [r for r in map(json.loads, f.read_text().splitlines()) if r["shape"] == "multi" and r["failure"] != "infra_error"]
+        row = {"label": label, "cost": round(sum(run_cost(r) for r in rs), 2), "arch": {}}
+        for a in ARCHS:
+            ra = [r for r in rs if r["arch"] == a]
+            if ra:
+                k = sum(r["correct"] for r in ra)
+                row["arch"][a] = {"k": k, "n": len(ra), "ci": wilson(k, len(ra)),
+                                  "tok": round(statistics.mean(r["prompt_tokens"] for r in ra))}
+        out.append(row)
+    return out
+
+
 def main(runs_path: str, page_path: str) -> None:
     rows = [json.loads(l) for l in Path(runs_path).read_text().splitlines() if l.strip()]
     cs = cells(rows)
@@ -99,6 +120,7 @@ def main(runs_path: str, page_path: str) -> None:
         "typical": {k: typical(v) for k, v in by_cell.items()},
         "stories": stories,
     }
+    data["variants"] = variants(Path(runs_path).parent)
     blob = json.dumps(data, separators=(",", ":")).replace("</", "<\\/")
     page = Path(page_path).read_text()
     page, n = re.subn(r'(<script id="data" type="application/json">)(.*?)(</script>)',
