@@ -157,7 +157,7 @@ footer{font-size:14px;color:var(--mute);border-top:1px solid var(--rule)}
   <div class="rules">
     <div><b>Loop over many items in code</b>With direct tool calls the model fetched every record and still miscounted. Code Mode kept the 23 to 38 payloads out of the context and did the arithmetic in Python.</div>
     <div><b>Call short dependent chains directly</b>Eager was the most accurate and fastest on 6 to 8 step chains. Code Mode needed a median of 12.5 model calls to Eager's 5, and was right in 12 of 24 runs at 8 and 16 tools but 7 of 36 from 32 tools up.</div>
-    <div><b>Tool search is only as good as its retriever</b>BM25 top-5 loaded look-alikes and missed needed tools, and the model made do with what it had. Measure retrieval on your own catalogue first.</div>
+    <div><b>Tool search is only as good as its retriever</b>BM25 loaded look-alikes and missed needed tools, and the model made do with what it had. Loading 10 per search instead of 5 lifted multi-hop only from 1/60 to 3/59. Measure retrieval on your own catalogue first.</div>
     <div><b>Single lookups: anything works</b>All three were 100% correct. With caching, Eager stayed cheapest until about 64 tools; OpenAI refuses more than 128 tools per request in any case.</div>
   </div>
 </div></section>
@@ -167,7 +167,7 @@ footer{font-size:14px;color:var(--mute);border-top:1px solid var(--rule)}
   <ul class="lim">
     <li>A seeded synthetic company (customers, tickets, orders, shipments, invoices) behind 8 core tools, 8 look-alike tools and generated distractors. Answers are computed from the same data and graded exactly.</li>
     <li>Tiers of 8, 16, 32, 64 and 120 tools; 2, 4, 6 and 8 look-alikes appear from 16 tools up. 120 is the top tier because OpenAI rejects requests with more than 128 tools.</li>
-    <li>Tool Search is client-side BM25 loading the top 5 matches; a provider's native search or a larger k may do better. Code Mode is a persistent Python session in a separate process with capped output; it does not block network access.</li>
+    <li>Tool Search is client-side BM25 loading the top 5 matches; a provider's native search may do better. A rerun loading 10 per search (180 runs, $0.99) gave the same picture: single 60/60, multi-hop 3/59, fan-out 0/60. Code Mode is a persistent Python session in a separate process with capped output; it does not block network access.</li>
     <li>One model, one domain, 12 tasks, provider-default temperature, 3 repeats. Latency is from one client location.</li>
     <li>Harness fixes made during pilots, before the sweep: persistent Code Mode session, return fields documented on every tool. No change was made after seeing sweep results.</li>
   </ul>

@@ -74,12 +74,24 @@ Any OpenAI-compatible endpoint works (`--base-url`, e.g. vLLM or Ollama serving 
 
 Cost crossovers for fan-out and multi-hop are not meaningful where the cheaper strategy fails: Code Mode is the only strategy with any correct fan-out answers ($0.0062-0.0080 per correct answer), and Eager has the lowest cost per correct multi-hop answer at every tier.
 
-**What this does and does not show.** One model, one synthetic domain, 12 tasks, client-side BM25 retrieval. Tool Search's multi-hop collapse is a statement about *this* retriever and top-5 loading; a provider's native tool search or a larger k may do better (not yet tested). No architecture wins everywhere: the shape of the task decides.
+**What this does and does not show.** One model, one synthetic domain, 12 tasks, client-side BM25 retrieval. Tool Search's multi-hop collapse is a statement about *this* retriever; a provider's native tool search may do better. Loading more per search did not help (next section). No architecture wins everywhere: the shape of the task decides.
 
 
 ## Limitations
 
 - **Synthetic tools, in-process.** Tools are deterministic Python functions with MCP-style names and JSON-Schema inputs; the MCP transport is not measured. Results are compact JSON (real servers often return pretty-printed text, which would favour Code Mode further).
+### Sensitivity: Tool Search loading 10 tools per search
+
+Same 180 Tool Search runs with the top 10 loaded per search instead of 5 (`./run_k10.sh`, results in `results/gpt-4.1-mini-ts-k10/`, $0.99, 1 API error). Code Mode and Eager unchanged.
+
+| Task | k=5 | k=10 |
+|---|---|---|
+| Single lookup | 60/60 | 60/60 |
+| Multi-hop | 1/60 | 3/59 |
+| Fan-out | 0/60 | 0/60 |
+
+More loaded tools did not fix multi-hop. The model loaded `hr__get_employee` in 7 of 60 runs (9 at k=5) and called the `crm__get_account_owner` look-alike in 46 (38 at k=5): wrong account manager is still the main error (43 runs). Its query "customer account manager" does not rank `hr__get_employee` in BM25's top 10; "employee by id" ranks it first. The failure is query wording plus a near-miss tool, not the size of k. Fan-out prompt tokens doubled (15k to 30k per run) with no accuracy gain.
+
 - **Tool Search is client-side BM25**, not a provider's native tool search. Retrieval quality is part of what is measured.
 - **Code Mode is a persistent REPL per run**: variables persist across `execute_python` calls and a final expression is echoed, like a notebook. The first pilot used a fresh interpreter per call; transcripts showed the model reusing variables and burning its 16-turn budget on `NameError`s, which measured our sandbox, not Code Mode. That pilot is kept in `results/debug/code_mode/`.
 - **The Code Mode sandbox** is a separate `python -I` process with a minimal environment, temp directory, timeout and capped output. It does **not** block network or filesystem access; production Code Mode needs a container or seccomp.
