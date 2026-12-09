@@ -46,9 +46,36 @@ ENV_FILE=path/to/.env ./run_sweep.sh             # 540 runs; resumable; stops at
 
 Any OpenAI-compatible endpoint works (`--base-url`, e.g. vLLM or Ollama serving an open model).
 
-## Results
+## Results (gpt-4.1-mini, 2026-12-09)
 
-Pending. This section is filled only from `results/*/summary.json`.
+540 runs: 3 architectures x 5 tiers x 3 shapes x 4 tasks x 3 repeats (12 runs per cell), provider-default temperature, 0 infra errors, **$2.11 total**. Full table: [`results/gpt-4.1-mini/summary.md`](results/gpt-4.1-mini/summary.md); every run's transcript is in `runs.jsonl`.
+
+**Accuracy, pooled over all tiers (60 runs each; Wilson 95% CI):**
+
+| Shape | Eager | Tool Search | Code Mode |
+|---|---|---|---|
+| single lookup | 60/60 | 60/60 | 60/60 |
+| multi-hop (6-8 dependent calls) | **45/60** (63-84%) | 1/60 (0-9%) | 19/60 (21-44%) |
+| fan-out (23-38 items) | 0/60 (0-6%) | 0/60 (0-6%) | **40/60** (54-77%) |
+
+1. **Fan-out: only Code Mode works.** 40/60 vs 0/60 for both direct-calling strategies (Fisher p < 1e-12). Eager fetched every shipment in all 60 runs and still answered wrong every time, undercounting in 54: the data was in context; counting ~30 date pairs there is what failed. Code Mode does the comparison in Python.
+2. **Multi-hop: Eager wins, Tool Search collapses.** Eager 45/60 vs Code Mode 19/60 (p < 1e-5) vs Tool Search 1/60 (p < 1e-12). Tool Search's queries were long ("support ticket TK-5089 customer account manager overdue invoices recent order"); BM25's top 5 for "customer account manager" includes the `crm__get_account_owner` confuser but not `hr__get_employee`, so the model used what it had loaded. Even at 8 tools (no confusers) it got 1/12: needed tools were not loaded and it improvised (looking up employee IDs as customer IDs). Code Mode degraded once confusers appeared: 12/24 at 8-16 tools vs 7/36 at 32-120 (p = 0.02).
+3. **Single lookups: everything works, and caching moves the crossover.** Eager's prompt grows from 1.6k tokens (8 tools) to 13.3k (120), but 88-96% of it is a cached prefix from 32 tools up. On raw tokens, Tool Search is already cheaper at 8 tools; on cost, the reliable crossover is **64 tools** (Eager $0.00094 vs Tool Search $0.00058 per run at 64; $0.00153 vs $0.00058 at 120).
+4. **Latency (p50 wall time):** Eager is fastest on single (2.1 s) and multi-hop (9.5 s); Code Mode is slowest on multi-hop (25.7 s, ~12 model calls). On fan-out all three take 16-19 s.
+5. **Hard ceiling:** OpenAI rejects a request with more than 128 tools, so Eager cannot exceed that (first pilot: all 128-tool Eager runs failed with HTTP 400).
+
+**Crossover tiers vs Eager** (smallest tier from which the alternative is reliably cheaper at every larger tier; bootstrap CI of the difference below zero):
+
+| Shape | Tool Search (tokens / cost) | Code Mode (tokens / cost) |
+|---|---|---|
+| single | 8 / 64 | 16 / 64 |
+| multi | none / none | 120 / none |
+| fan-out | 32 / none | 8 / none |
+
+Cost crossovers for fan-out and multi-hop are not meaningful where the cheaper strategy fails: Code Mode is the only strategy with any correct fan-out answers ($0.0062-0.0080 per correct answer), and Eager has the lowest cost per correct multi-hop answer at every tier.
+
+**What this does and does not show.** One model, one synthetic domain, 12 tasks, client-side BM25 retrieval. Tool Search's multi-hop collapse is a statement about *this* retriever and top-5 loading; a provider's native tool search or a larger k may do better (not yet tested). No architecture wins everywhere: the shape of the task decides.
+
 
 ## Limitations
 
