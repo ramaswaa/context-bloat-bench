@@ -26,7 +26,7 @@ def typical(rs: list[dict]) -> dict:
     r = rs[len(rs) // 2]
     return {
         "key": r["key"], "correct": r["correct"], "answer": r["answer"], "expected": r["expected"],
-        "failure": r["failure"], "wall": r["wall_s"], "cost": run_cost(r),
+        "failure": r["failure"], "wall": r["wall_s"],
         "turns": [{"p": t["prompt_tokens"], "c": t["cached_tokens"], "o": t["completion_tokens"],
                    "calls": t["calls"], "ex": len(t["executed"])} for t in r["turns"]],
     }
@@ -113,10 +113,9 @@ def main(runs_path: str, page_path: str) -> None:
     data = {
         "model": rows[0]["model"], "runs": len(rows),
         "infra": sum(r["failure"] == "infra_error" for r in rows),
-        "cells": [{k: v for k, v in c.items() if not k.startswith("_") and k != "model"} for c in cs],
+        "cells": [{k: v for k, v in c.items() if not k.startswith("_") and k != "model" and "cost" not in k} for c in cs],
         "pooled": pooled,
         "cross_tokens": [{k: x[k] for k in ("shape", "alt", "crossover_tier")} for x in crossovers(cs, "tokens")],
-        "cross_cost": [{k: x[k] for k in ("shape", "alt", "crossover_tier")} for x in crossovers(cs, "cost")],
         "typical": {k: typical(v) for k, v in by_cell.items()},
         "stories": stories,
     }
