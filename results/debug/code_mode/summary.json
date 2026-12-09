@@ -1,0 +1,204 @@
+{
+ "source": "results/debug/code_mode/runs.jsonl",
+ "runs": 8,
+ "infra_errors": 0,
+ "prices_usd_per_mtok": {
+  "gpt-4.1-mini": [
+   0.4,
+   0.1,
+   1.6
+  ],
+  "gpt-4.1": [
+   2.0,
+   0.5,
+   8.0
+  ]
+ },
+ "cells": [
+  {
+   "model": "gpt-4.1-mini",
+   "arch": "code_mode",
+   "tier": 8,
+   "shape": "fanout",
+   "n": 2,
+   "accuracy": 0.5,
+   "accuracy_ci": [
+    0.09452865480086614,
+    0.9054713451991339
+   ],
+   "prompt_tokens_mean": 11506.0,
+   "prompt_tokens_ci": [
+    8375.0,
+    14637.0
+   ],
+   "peak_prompt_tokens_mean": 2653.0,
+   "completion_tokens_mean": 1274.5,
+   "cached_share": 0.5562315313749349,
+   "cost_mean": 0.004721599999999999,
+   "cost_ci": [
+    0.0043228,
+    0.0051204
+   ],
+   "cost_per_correct": 0.009443199999999999,
+   "model_calls_mean": 8.5,
+   "tool_calls_mean": 36.0,
+   "wall_p50": 25.141,
+   "wall_p95": 32.89,
+   "wall_p99": 32.89,
+   "ttft_p50": 0.9797653339992394,
+   "failures": {
+    "wrong_answer": 1
+   }
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "arch": "code_mode",
+   "tier": 8,
+   "shape": "multi",
+   "n": 2,
+   "accuracy": 0.0,
+   "accuracy_ci": [
+    0.0,
+    0.6576280471103807
+   ],
+   "prompt_tokens_mean": 23322.0,
+   "prompt_tokens_ci": [
+    22835.0,
+    23809.0
+   ],
+   "peak_prompt_tokens_mean": 2776.0,
+   "completion_tokens_mean": 1086.0,
+   "cached_share": 0.7080010290712632,
+   "cost_mean": 0.006112800000000001,
+   "cost_ci": [
+    0.005783600000000001,
+    0.006442000000000001
+   ],
+   "cost_per_correct": null,
+   "model_calls_mean": 16.0,
+   "tool_calls_mean": 10.0,
+   "wall_p50": 28.42,
+   "wall_p95": 38.827,
+   "wall_p99": 38.827,
+   "ttft_p50": 0.9386285000000498,
+   "failures": {
+    "no_answer": 2
+   }
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "arch": "code_mode",
+   "tier": 120,
+   "shape": "fanout",
+   "n": 2,
+   "accuracy": 1.0,
+   "accuracy_ci": [
+    0.34237195288961925,
+    1.0
+   ],
+   "prompt_tokens_mean": 6407.5,
+   "prompt_tokens_ci": [
+    1679.0,
+    11136.0
+   ],
+   "peak_prompt_tokens_mean": 1574.5,
+   "completion_tokens_mean": 811.0,
+   "cached_share": 0.4794381584081155,
+   "cost_mean": 0.002939,
+   "cost_ci": [
+    0.0013004000000000002,
+    0.0045776
+   ],
+   "cost_per_correct": 0.002939,
+   "model_calls_mean": 6.0,
+   "tool_calls_mean": 35.5,
+   "wall_p50": 12.192,
+   "wall_p95": 31.212,
+   "wall_p99": 31.212,
+   "ttft_p50": 0.9280218749991036,
+   "failures": {}
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "arch": "code_mode",
+   "tier": 120,
+   "shape": "multi",
+   "n": 2,
+   "accuracy": 0.0,
+   "accuracy_ci": [
+    0.0,
+    0.6576280471103807
+   ],
+   "prompt_tokens_mean": 12843.5,
+   "prompt_tokens_ci": [
+    2932.0,
+    22755.0
+   ],
+   "peak_prompt_tokens_mean": 1718.5,
+   "completion_tokens_mean": 550.5,
+   "cached_share": 0.5381710592906918,
+   "cost_mean": 0.0039446,
+   "cost_ci": [
+    0.0015504000000000002,
+    0.0063388
+   ],
+   "cost_per_correct": null,
+   "model_calls_mean": 10.5,
+   "tool_calls_mean": 11.0,
+   "wall_p50": 8.903,
+   "wall_p95": 29.547,
+   "wall_p99": 29.547,
+   "ttft_p50": 0.8750753750064177,
+   "failures": {
+    "wrong_answer": 1,
+    "no_answer": 1
+   }
+  }
+ ],
+ "crossovers": [
+  {
+   "model": "gpt-4.1-mini",
+   "shape": "fanout",
+   "alt": "tool_search",
+   "metric": "cost",
+   "crossover_tier": null,
+   "wins_by_tier": {
+    "8": null,
+    "120": null
+   }
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "shape": "fanout",
+   "alt": "code_mode",
+   "metric": "cost",
+   "crossover_tier": null,
+   "wins_by_tier": {
+    "8": null,
+    "120": null
+   }
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "shape": "multi",
+   "alt": "tool_search",
+   "metric": "cost",
+   "crossover_tier": null,
+   "wins_by_tier": {
+    "8": null,
+    "120": null
+   }
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "shape": "multi",
+   "alt": "code_mode",
+   "metric": "cost",
+   "crossover_tier": null,
+   "wins_by_tier": {
+    "8": null,
+    "120": null
+   }
+  }
+ ]
+}

@@ -137,6 +137,8 @@ def run_one(task: Task, arch_name: str, tier: int, model: Model, repeat: int = 0
                 messages.append({"role": "tool", "tool_call_id": call.id, "content": content})
     except Exception as exc:  # API failure: recorded, never silently dropped
         rec.error = f"{type(exc).__name__}: {str(exc)[:300]}"
+    finally:
+        arch.close()
     rec.wall_s = round(time.perf_counter() - t0, 3)
     if save_transcript:
         rec.transcript = [_clip(m) for m in messages]

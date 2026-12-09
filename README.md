@@ -53,6 +53,7 @@ Pending. This section is filled only from `results/*/summary.json`.
 
 - **Synthetic tools, in-process.** Tools are deterministic Python functions with MCP-style names and JSON-Schema inputs; the MCP transport is not measured. Results are compact JSON (real servers often return pretty-printed text, which would favour Code Mode further).
 - **Tool Search is client-side BM25**, not a provider's native tool search. Retrieval quality is part of what is measured.
+- **Code Mode is a persistent REPL per run**: variables persist across `execute_python` calls and a final expression is echoed, like a notebook. The first pilot used a fresh interpreter per call; transcripts showed the model reusing variables and burning its 16-turn budget on `NameError`s, which measured our sandbox, not Code Mode. That pilot is kept in `results/debug/code_mode/`.
 - **The Code Mode sandbox** is a separate `python -I` process with a minimal environment, temp directory, timeout and capped output. It does **not** block network or filesystem access; production Code Mode needs a container or seccomp.
 - **One fixed tool ordering.** Which confusers appear at which tier is fixed, so tier effects include confuser effects (as in a growing real catalogue).
 - **Latency** is measured from one client location against a hosted API; treat it as relative between architectures.

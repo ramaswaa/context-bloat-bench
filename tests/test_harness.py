@@ -159,3 +159,25 @@ def test_crossover_needs_a_reliable_and_lasting_win() -> None:
 def test_wilson_interval() -> None:
     lo, hi = wilson(4, 4)
     assert round(lo, 2) == 0.51 and hi == 1.0
+
+
+def test_sandbox_persists_state_and_echoes_last_expression() -> None:
+    from ctxbench.sandbox import Sandbox
+
+    with Sandbox(["support__get_ticket"]) as sb:
+        r1 = sb.run("t = support__get_ticket('TK-5001')")
+        assert r1.error is None and r1.stdout == "" and r1.tool_calls == ["support__get_ticket"]
+        r2 = sb.run("t['ticket_id']")
+        assert r2.stdout.strip() == "'TK-5001'" and r2.tool_calls == []
+        r3 = sb.run("x = 1\nx + 1")
+        assert r3.stdout.strip() == "2"
+
+
+def test_sandbox_timeout_restarts_with_fresh_state(monkeypatch: pytest.MonkeyPatch) -> None:
+    import ctxbench.sandbox as sbm
+
+    monkeypatch.setattr(sbm, "TIMEOUT_S", 1)
+    with sbm.Sandbox([]) as sb:
+        sb.run("a = 5")
+        assert sb.run("while True: pass").timed_out
+        assert "NameError" in sb.run("a").error

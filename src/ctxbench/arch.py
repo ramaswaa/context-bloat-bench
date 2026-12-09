@@ -16,7 +16,7 @@ from collections import Counter
 from dataclasses import dataclass, field
 from typing import Any
 
-from ctxbench.sandbox import run_code
+from ctxbench.sandbox import Sandbox
 from ctxbench.tools import Tool, call_tool
 
 ARCHS = ("eager", "tool_search", "code_mode")
@@ -40,8 +40,8 @@ PROMPTS = {
                                  "load the tools you need, then call them.",
     "code_mode": BASE_PROMPT + " Use search_tools to find tool functions, then call them from Python with "
                                "execute_python. Inside the code every tool is a Python function that returns a "
-                               "dict; loop and filter in code and print only what you need. Each execute_python "
-                               "call is a fresh interpreter (no variables persist).",
+                               "dict; loop and filter in code and print only what you need. Variables persist across "
+                               "execute_python calls, and the value of a final expression is shown, as in a notebook.",
 }
 
 
@@ -97,6 +97,9 @@ class Architecture:
     def handle(self, name: str, args: dict[str, Any]) -> StepResult:
         raise NotImplementedError
 
+    def close(self) -> None:
+        pass
+
 
 def _dump(x: Any) -> str:
     return json.dumps(x, separators=(",", ":"), ensure_ascii=False)
@@ -148,7 +151,7 @@ class ToolSearch(Architecture):
 
 EXEC_SCHEMA = {"type": "function", "function": {
     "name": "execute_python",
-    "description": "Run Python code. Tool functions are predefined globals. Returns printed output (capped) and errors.",
+    "description": "Run Python code in a persistent session. Tool functions are predefined globals. Returns printed output (capped), the value of a final expression, and errors.",
     "parameters": {"type": "object", "properties": {"code": {"type": "string", "description": "Python source"}},
                    "required": ["code"]},
 }}
@@ -165,6 +168,10 @@ class CodeMode(Architecture):
     def __init__(self, catalogue: list[Tool]) -> None:
         super().__init__(catalogue)
         self.index = BM25(catalogue)
+        self.sandbox = Sandbox(sorted(self.allowed))
+
+    def close(self) -> None:
+        self.sandbox.close()
 
     def tools(self) -> list[dict[str, Any]]:
         return [CODE_SEARCH_SCHEMA, EXEC_SCHEMA, SUBMIT]
@@ -174,7 +181,7 @@ class CodeMode(Architecture):
             hits = self.index.search(str(args.get("query", "")))
             return StepResult("\n\n".join(t.python_stub() for t in hits) or "no matching tools")
         if name == "execute_python":
-            r = run_code(str(args.get("code", "")), sorted(self.allowed))
+            r = self.sandbox.run(str(args.get("code", "")))
             return StepResult(r.for_model(), r.tool_calls, sandbox_error=bool(r.error or r.timed_out))
         return StepResult(_dump({"error": f"unknown tool '{name}'; call tools from execute_python"}), tool_error=True)
 
