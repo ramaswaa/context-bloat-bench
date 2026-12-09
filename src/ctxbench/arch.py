@@ -18,7 +18,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from ctxbench.sandbox import Sandbox
-from ctxbench.tools import Tool, call_tool
+from ctxbench.tools import Tool, call_tool, retrieval_hint
 
 ARCHS = ("eager", "tool_search", "code_mode")
 SEARCH_TOP_K = 5
@@ -58,7 +58,8 @@ def _tok(text: str) -> list[str]:
 class BM25:
     def __init__(self, tools: list[Tool], k1: float = 1.2, b: float = 0.75) -> None:
         self.tools = tools
-        self.docs = [_tok(t.name.replace("__", " ") + " " + t.description + " " + " ".join(t.params)) for t in tools]
+        self.docs = [_tok(t.name.replace("__", " ") + " " + t.description + " " + retrieval_hint(t.name) + " " + " ".join(t.params))
+                     for t in tools]
         # Index the description only (not the return fields), so search behaves as before.
         self.avg = sum(map(len, self.docs)) / max(1, len(self.docs))
         df: Counter[str] = Counter()

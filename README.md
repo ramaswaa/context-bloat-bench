@@ -90,7 +90,23 @@ Same 180 Tool Search runs with the top 10 loaded per search instead of 5 (`./run
 | Multi-hop | 1/60 | 3/59 |
 | Fan-out | 0/60 | 0/60 |
 
-More loaded tools did not fix multi-hop. The model loaded `hr__get_employee` in 7 of 60 runs (9 at k=5) and called the `crm__get_account_owner` look-alike in 46 (38 at k=5): wrong account manager is still the main error (43 runs). Its query "customer account manager" does not rank `hr__get_employee` in BM25's top 10; "employee by id" ranks it first. The failure is query wording plus a near-miss tool, not the size of k. Fan-out prompt tokens doubled (15k to 30k per run) with no accuracy gain.
+**What this shows:** loading 10 instead of 5 did not rescue Tool Search. 3/59 vs 1/60 is too small to call an improvement, and it is still far below Eager's 45/60. On fan-out it doubled prompt tokens (about 15k to 30k per run) with no gain, as expected: Eager sees every tool and also scores 0/60, because the model cannot total about 30 dates held in its prompt.
+
+**What it does not show on its own:** why the search misses. The rerun changed k, not the queries. What the runs record:
+- A bigger k made the look-alike easier to grab: `crm__get_account_owner` was called in 46/60 runs (38 at k=5) and `hr__get_employee` loaded in 7 (9 at k=5).
+- From 16 tools up, the main failure is using a look-alike. At 8 tools there is no account-owner look-alike, and multi-hop still failed (1/12 at k=5, 2/12 at k=10), mostly by never loading a needed tool or calling a loaded one with the wrong ID. One cause does not cover the table.
+- Of the model's actual 159 search queries (k=5), 9 returned `hr__get_employee`; at k=10, 7 of 120. The top 10 does not contain the employee tool for the queries the model actually sends.
+
+### Cause test: tool text written for search
+
+`scripts/replay_queries.py` (offline, free) replays every recorded multi-hop query against BM25 with a "Use for:" line added to three core tools (`hr__get_employee`, `orders__list_orders`, `catalog__get_product`; look-alikes unchanged, `CTXBENCH_TOOL_TEXT=retrieval`):
+
+| Recorded queries, k=5 | Baseline text | With "Use for:" lines |
+|---|---|---|
+| Runs whose searches return `hr__get_employee` | 9/60 | 60/60 |
+| Runs whose searches return all three needed tools | 5/60 | 37/60 |
+
+This isolates retrieval: the same queries find the tool once its description names the question it answers. It is a replay, not a run (the model's later queries depended on what earlier searches returned), so it says nothing yet about accuracy. `./run_hints.sh` measures that: multi-hop, all three architectures with the new text, 180 runs.
 
 - **Tool Search is client-side BM25**, not a provider's native tool search. Retrieval quality is part of what is measured.
 - **Code Mode is a persistent REPL per run**: variables persist across `execute_python` calls and a final expression is echoed, like a notebook. The first pilot used a fresh interpreter per call; transcripts showed the model reusing variables and burning its 16-turn budget on `NameError`s, which measured our sandbox, not Code Mode. That pilot is kept in `results/debug/code_mode/`.

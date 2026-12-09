@@ -14,6 +14,7 @@ from __future__ import annotations
 import hashlib
 import json
 import random
+import os
 from dataclasses import dataclass
 from typing import Any, Callable
 
@@ -37,7 +38,10 @@ class Tool:
     def full_description(self) -> str:
         """Description plus return fields (what an MCP outputSchema would document). Same text in every architecture."""
         ret = RETURNS.get(self.name, DISTRACTOR_RETURNS if self.kind == "distractor" else "")
-        return f"{self.description} Returns {ret}" if ret else self.description
+        text = f"{self.description} Returns {ret}" if ret else self.description
+        if tool_text_mode() == "retrieval" and self.name in RETRIEVAL_HINTS:
+            text += " " + RETRIEVAL_HINTS[self.name]
+        return text
 
     def openai_schema(self) -> dict[str, Any]:
         return {"type": "function", "function": {"name": self.name, "description": self.full_description,
@@ -70,6 +74,23 @@ RETURNS: dict[str, str] = {
     "catalog__search_products": "{products: [{sku, name}]}.",
 }
 DISTRACTOR_RETURNS = "{tool, request, items: [{id, title, updated_at, owner}]}."
+
+# Intervention arm only (CTXBENCH_TOOL_TEXT=retrieval): "use for" lines naming the questions a core tool answers,
+# written once from the tool's purpose, the way an MCP author would document it for search. Look-alikes unchanged.
+RETRIEVAL_HINTS = {
+    "hr__get_employee": "Use for: turning any employee ID field (account_manager_id, assignee, owner) into a person's "
+                        "name, e.g. a customer's account manager or a ticket's support agent.",
+    "orders__list_orders": "Use for: a customer's complete order history, including their most recent order (last in the list).",
+    "catalog__get_product": "Use for: a product's unit price, weight or stock.",
+}
+
+
+def tool_text_mode() -> str:
+    return os.environ.get("CTXBENCH_TOOL_TEXT", "baseline")
+
+
+def retrieval_hint(name: str) -> str:
+    return RETRIEVAL_HINTS.get(name, "") if tool_text_mode() == "retrieval" else ""
 
 _PY_TYPES = {"string": "str", "integer": "int", "number": "float", "boolean": "bool"}
 

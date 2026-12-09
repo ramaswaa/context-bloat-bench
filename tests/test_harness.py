@@ -192,3 +192,15 @@ def test_tool_search_k_env_only_affects_tool_search(monkeypatch):
     ts = make_arch("tool_search", catalogue(120))
     ts.handle("search_tools", {"query": "customer account manager employee"})
     assert len(ts.loaded) > SEARCH_TOP_K
+
+
+def test_retrieval_text_is_opt_in(monkeypatch):
+    from ctxbench.arch import BM25
+    from ctxbench.tools import catalogue, ALL_TOOLS
+    q = "support ticket TK-5089 customer account manager overdue invoices recent order"
+    assert "Use for:" not in ALL_TOOLS["hr__get_employee"].full_description
+    assert "hr__get_employee" not in [t.name for t in BM25(catalogue(120)).search(q, 5)]
+    monkeypatch.setenv("CTXBENCH_TOOL_TEXT", "retrieval")
+    assert "Use for:" in ALL_TOOLS["hr__get_employee"].full_description
+    assert "hr__get_employee" in [t.name for t in BM25(catalogue(120)).search(q, 5)]
+    assert "Use for:" not in ALL_TOOLS["crm__get_account_owner"].full_description
